@@ -12,6 +12,20 @@ public class ProductService {
     private List<Product> products = new ArrayList<>();
     private long nextId = 1L;
 
+    public ProductService() {
+        //Both subclasses go into ONE List<Product>.
+        //NO cast need because each IS-A Product.
+        products.add(new DigitalProduct(
+                nextId++, "Clean code(E-book)", 29.99,
+                "/downloads/clean-code.pdf", 4.2
+        ));
+
+        products.add(new PhysicalProduct(
+                nextId++, "27-inch Monitor", 249.99,
+                5.4, "61cm x 41cm x 18cm"
+        ));
+    }
+
     public List<Product> getAllProducts() {
 
         return products;
